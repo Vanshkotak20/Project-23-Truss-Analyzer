@@ -1,0 +1,11 @@
+__pycache__/
+.build/
+*.py[cod]
+.venv/
+.pytest_cache/
+.streamlit/secrets.toml
+~$*
+data/*.sqlite3
+data/*.db
+report/rendered/
+tmp/

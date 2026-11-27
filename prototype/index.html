@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f2">
+  <title>Span — Truss Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Span home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 16 7l11 18M5 25h22M11 25l5-8 5 8M11 15h10"/></svg></span><span>span<span class="brand-dot">.</span></span></a>
+      <div class="side-caption">WORKSPACE</div>
+      <button class="side-link active" id="projectNav"><span class="nav-icon">▦</span>Project 23</button>
+      <button class="side-link" id="savedNav"><span class="nav-icon">▤</span>Saved designs <span id="savedCount" class="nav-count">0</span></button>
+      <div class="side-rule"></div>
+      <div class="side-caption">QUICK START</div>
+      <button class="preset-link" data-preset="simple"><span class="preset-glyph">△</span><span>Simple span</span></button>
+      <button class="preset-link" data-preset="king"><span class="preset-glyph">◇</span><span>King post</span></button>
+      <button class="preset-link" data-preset="unstable"><span class="preset-glyph">⬡</span><span>Unstable frame</span><span class="tiny-tag">SINGULAR</span></button>
+      <div class="sidebar-bottom"><div class="help-mark">i</div><div><strong>Made for learning</strong><p>Linear algebra, made visible.</p></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><strong>Truss analyzer</strong></div><div class="topbar-right"><span class="autosave"><span class="live-dot"></span>Saved locally</span><span class="avatar">S</span></div></header>
+      <div class="content-wrap">
+        <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>ENGINEERING LAB <span class="eyebrow-number">/ 23</span></div><h1>Truss analyzer<span class="title-period">.</span></h1><p class="page-subtitle">See the forces inside your structure. Joint by joint.</p></div><button class="button button-dark" id="newDesignBtn"><span class="plus">＋</span> New design</button></section>
+
+        <section class="workspace-grid">
+          <div class="editor-column">
+            <div class="card setup-card">
+              <div class="card-heading"><div><span class="step-index">01</span><div><h2>Set up your truss</h2><p>Define joints, members, supports, and loads.</p></div></div><span class="units-chip">SI UNITS <span>·</span> kN / m</span></div>
+              <label class="field-label" for="designName">DESIGN NAME</label><input id="designName" class="text-input design-name" value="Simple span bridge" maxlength="64">
+              <div class="section-divider"><span>JOINTS</span><button class="text-button" id="addJoint">＋ Add joint</button></div>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>JOINT</th><th>X <span class="unit">(m)</span></th><th>Y <span class="unit">(m)</span></th><th>SUPPORT</th><th>LOAD X <span class="unit">(kN)</span></th><th>LOAD Y <span class="unit">(kN)</span></th><th></th></tr></thead><tbody id="jointRows"></tbody></table></div>
+              <div class="section-divider member-divider"><span>MEMBERS</span><button class="text-button" id="addMember">＋ Add member</button></div>
+              <div class="table-scroll"><table class="data-table member-table"><thead><tr><th>MEMBER</th><th>START JOINT</th><th>END JOINT</th><th>LENGTH</th><th></th></tr></thead><tbody id="memberRows"></tbody></table></div>
+              <div class="form-footer"><span class="helper-copy"><span class="helper-icon">↗</span>Positive load Y points up. Supports add reaction forces.</span><button class="button button-accent" id="analyzeBtn">Analyze truss <span class="arrow">→</span></button></div>
+            </div>
+            <div class="card equations-card"><div class="card-heading compact"><div><span class="step-index">02</span><div><h2>Equilibrium equations</h2><p>Two force-balance equations at every joint.</p></div></div><span class="equation-count" id="equationCount">0 EQUATIONS</span></div><div id="equationList" class="equation-list"><div class="equation-empty">Run an analysis to see the equations.</div></div></div>
+          </div>
+
+          <div class="results-column">
+            <div class="card diagram-card"><div class="diagram-head"><div><span class="step-index">03</span><div><h2>Structure view</h2><p id="diagramCaption">Member forces shown after analysis.</p></div></div><button class="icon-button" id="fitView" title="Fit drawing" aria-label="Fit drawing">⤢</button></div><div class="diagram-stage" id="diagramStage"><svg id="trussSvg" viewBox="0 0 560 340" role="img" aria-label="Truss structure diagram"></svg><div id="diagramEmpty" class="diagram-empty"><div class="empty-sketch">△</div><span>YOUR STRUCTURE WILL APPEAR HERE</span></div></div><div class="diagram-legend"><span><i class="legend-line tension-line"></i>Tension</span><span><i class="legend-line compression-line"></i>Compression</span><span><i class="legend-dot"></i>Joint</span><span class="legend-note">Click a member to inspect</span></div></div>
+            <div class="card result-card"><div class="result-head"><div><span class="step-index">04</span><div><h2>Analysis results</h2><p>Ax = b, solved with Gaussian elimination.</p></div></div><span id="statusBadge" class="status-badge idle"><i></i>AWAITING ANALYSIS</span></div><div id="resultSummary" class="result-summary"><div class="result-placeholder"><span class="placeholder-icon">∑</span><span>Results will show up here.</span></div></div><div class="result-actions"><button class="text-button" id="sortForces" disabled>Sort by force <span>↕</span></button><button class="text-button" id="saveDesign">Save design <span>↗</span></button></div><div id="forceList" class="force-list"></div></div>
+            <div class="card matrix-card"><div class="matrix-head"><div><span class="step-index">05</span><div><h2>System matrix</h2><p>Member forces and reactions as unknowns.</p></div></div><span id="matrixDimensions" class="equation-count">—</span></div><div class="matrix-scroll" id="matrixView"><div class="matrix-empty">The coefficient matrix and rank will appear after analysis.</div></div><div id="matrixFoot" class="matrix-foot"></div></div>
+          </div>
+        </section>
+        <footer class="page-footer"><span>SPAN <i>·</i> A LINEAR ALGEBRA PROJECT</span><span>Built to understand what holds things up.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="savedDialog" class="saved-dialog"><div class="dialog-head"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Saved designs</h2></div><button class="icon-button" id="closeDialog" aria-label="Close">×</button></div><div id="savedList" class="saved-list"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
